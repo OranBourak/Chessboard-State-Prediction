@@ -50,7 +50,7 @@ pip install -r requirements.txt
 ## Dataset & Resources
 
 - **Dataset (Google Drive):**  
-  [ LINK ]
+  [[ LINK ]](https://drive.google.com/drive/folders/1EwYqj1wdeC8v2f4BbrdhPmsez7lQy4K6?usp=drive_link)
 
 ---
 
