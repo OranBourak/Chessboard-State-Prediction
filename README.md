@@ -35,8 +35,8 @@ The system takes a raw image of a chessboard and returns an **8×8 matrix** repr
 Clone the repository:
 
 ```bash
-git clone <https://github.com/OranBourak/Chessboard-State-Prediction.git>
-cd <Chessboard-State-Prediction>
+git clone https://github.com/OranBourak/Chessboard-State-Prediction.git
+cd Chessboard-State-Prediction
 ```
 
 Install dependencies (recommended: virtual environment):
@@ -132,4 +132,4 @@ For full details, see **Project_Report.pdf**.
 
 ## Author
 
-**[Oran Bourak]**
+**Oran Bourak**
