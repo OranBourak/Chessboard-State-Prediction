@@ -129,7 +129,61 @@ The pipeline operates in three stages:
 For full details, see **Project_Report.pdf**.
 
 ---
+## Training
 
+To retrain the models from scratch, follow the instructions below. The pipeline consists of two separate models trained on different dataset crops.
+
+### 1. Occupancy Model (ResNet18)
+This model determines if a square is empty or occupied. It requires a specific dataset structure with **4-channel (RGBA)** images cropped at **150% expansion** (to include context).
+
+* **Dataset Name:** `150_percent_4CH_no_hands`
+* **Data Structure:**
+    ```text
+    150_percent_4CH_no_hands/
+    ├── train/
+    │   ├── empty/
+    │   └── occupied/
+    └── val/
+        ├── empty/
+        └── occupied/
+    ```
+* **Execution:**
+    Run the notebook `occupancy_classifier.ipynb`.
+    
+    **Key Hyperparameters:**
+    * **Architecture:** ResNet18 (First layer modified for 4-channel input)
+    * **Input Size:** 64x64
+    * **Batch Size:** 64
+    * **Loss:** Weighted Cross Entropy
+
+### 2. Piece Classifier (DINOv2 + LoRA + ArcFace)
+This model classifies the specific piece type (12 classes). It uses a tighter crop (**0.8x**) to focus on the piece geometry and minimize background noise.
+
+* **Dataset Name:** `80_percent`
+* **Data Structure:**
+    The dataset must be organized by class folders (standard ImageFolder format):
+    ```text
+    80_percent/
+    ├── train_data/
+    │   ├── black_bishop/
+    │   ├── black_king/
+    │   ├── ... (12 classes)
+    │   └── white_rook/
+    └── validation_data/
+        ├── ... (same structure)
+        └── white_rook/
+    ```
+* **Execution:**
+    Run the notebook `Lora_Arcface_triplet.ipynb`.
+
+    **Key Hyperparameters:**
+    * **Backbone:** DINOv2 (ViT-S/14) with frozen weights
+    * **Fine-tuning:** LoRA (Rank=8, Alpha=16) injected into Attention blocks
+    * **Loss:** Combined ArcFace (Margin=0.5) + Triplet Loss (Margin=0.3)
+    * **Optimizer:** AdamW (lr=5e-4)
+    * **Batch Size:** 64 (using BalancedBatchSampler)
+    * **Epochs:** 30
+      
 ## Author
 
 **Oran Bourak**
