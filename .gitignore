@@ -1,0 +1,24 @@
+# --- Python Basics ---
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+
+# --- Dataset ---
+*.jpg
+*.jpeg
+*.png
+*.csv
+dataset/
+data/
+
+# --- IDE Settings ---
+.vscode/
+.idea/
+*.ipynb_checkpoints/
+
+# --- OS Files ---
+.DS_Store
+Thumbs.db
